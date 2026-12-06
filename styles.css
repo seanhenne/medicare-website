@@ -1,0 +1,444 @@
+/* seanhenne.com - no framework, mobile-first */
+:root{
+  --ink:#1a2332; --muted:#4a5568; --bg:#faf6ec; --alt:#efe8d6; --card:#ffffff;
+  --medicare-blue:#0a3161; --medicare-red:#b31942; --medicare-white:#ffffff;
+  --brand:#4a5a3a; --brand-dark:#2f3d2a; --accent:#8f4529; --line:#d8cfb8;
+  --focus:#8f4529; --radius:24px; --max:68rem;
+  --serif:Georgia,"Iowan Old Style","Palatino Linotype",Palatino,"Times New Roman",serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{font-size:112.5%;scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;font-family:"Avenir Next",Nunito,"Trebuchet MS",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:1rem;line-height:1.75;color:var(--ink);background-color:var(--bg);background-image:url(/img/ocean-beach-bg.jpg);background-size:cover;background-position:center center;background-repeat:no-repeat;background-attachment:fixed}
+@media (max-width:48rem),(prefers-reduced-motion:reduce){body{background-attachment:scroll}}
+h1,h2,h3{font-family:var(--serif);font-weight:500;letter-spacing:.005em;line-height:1.25;color:var(--medicare-blue);margin:0 0 .6em}
+h1{font-size:2.1rem}
+h2{font-size:1.75rem}
+h3{font-size:1.25rem}
+p,ul,ol,dl{margin:0 0 1em}
+a{color:var(--brand);text-decoration-thickness:2px;text-underline-offset:3px}
+a:hover{color:var(--brand-dark)}
+:focus-visible{outline:4px solid var(--focus);outline-offset:3px}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 1.25rem}
+.small{font-size:.9rem;color:var(--muted)}
+.skip-link{position:absolute;left:-999px;top:0;background:var(--brand-dark);color:#fff;padding:.8rem 1.2rem;z-index:100;border-radius:0 0 var(--radius) 0}
+.skip-link:focus{left:0;color:#fff}
+main:focus{outline:none}
+
+/* Header */
+.site-header{background:rgba(255,252,245,.96);border-bottom:none;backdrop-filter:blur(4px)}
+.header-inner{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding-top:.8rem;padding-bottom:.8rem;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:.7rem;text-decoration:none;color:var(--ink);line-height:1.2}
+.brand strong{display:block;font-size:1.15rem;color:var(--brand-dark)}
+.brand-sub{display:block;font-size:.85rem;color:var(--muted)}
+.brand-mark{width:44px;height:44px;flex:none}
+.brand-mark rect{fill:var(--brand);rx:20px}
+.site-nav ul{list-style:none;margin:0;padding:0 0 .6rem;display:flex;flex-wrap:wrap;gap:.25rem .5rem}
+.site-nav a{display:inline-block;padding:.55rem .7rem;min-height:44px;font-weight:600;text-decoration:none;border-radius:999px}
+.site-nav a:hover{background:var(--alt);text-decoration:underline}
+
+/* Buttons */
+.btn{border-radius:999px;display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:56px;padding:.85rem 1.5rem;font:inherit;font-weight:700;font-size:1.05rem;text-decoration:none;border:2px solid transparent;cursor:pointer;text-align:center}
+.btn svg{width:1.3em;height:1.3em}
+.btn-primary{background:var(--brand);color:#fff}
+.btn-primary:hover{background:var(--brand-dark);color:#fff}
+.btn-secondary{background:var(--card);color:var(--brand-dark);border-color:var(--brand)}
+.btn-secondary:hover{background:var(--alt)}
+.btn-small{min-height:48px;padding:.6rem 1rem;font-size:1rem;background:var(--brand);color:#fff}
+.btn-small:hover{background:var(--brand-dark);color:#fff}
+
+/* Hero */
+.hero{border-radius:0;background:transparent;padding:2.5rem 0 2.75rem;border-bottom:none}
+.hero-panel,.text-card{background:#fff;border:2px solid var(--medicare-blue);border-radius:var(--radius);padding:1.35rem 1.45rem 1.5rem;box-shadow:0 10px 28px -14px rgba(10,49,97,.35);position:relative;overflow:hidden}
+.hero-panel::before,.text-card::before{content:"";position:absolute;left:0;right:0;top:0;height:5px;background:var(--medicare-blue)}
+.hero-panel::after,.text-card::after{content:"";position:absolute;left:0;right:0;bottom:0;height:5px;background:var(--medicare-red)}
+.hero-panel{margin:0 auto;max-width:44rem}
+.hero-panel .lead{margin-bottom:0}
+.hero-panel .hero-actions{margin-top:1.25rem}
+.section-title-card{display:block;width:fit-content;max-width:100%;margin:0 auto 1.25rem;background:#fff;border:2px solid var(--medicare-blue);border-left:6px solid var(--medicare-red);border-radius:999px;padding:.55rem 1.35rem .6rem;box-shadow:0 8px 24px -14px rgba(10,49,97,.35)}
+
+.section-title-card h2,.section-title-card h3{margin:0;padding-left:0;color:var(--medicare-blue);text-align:center}
+.section-title-card h2{margin:0}
+.intro-card{background:#fff;border:2px solid var(--medicare-blue);border-radius:var(--radius);padding:1rem 1.2rem;margin:0 auto 1.25rem;max-width:44rem;box-shadow:0 8px 24px -16px rgba(10,49,97,.3);position:relative;overflow:hidden}
+.intro-card p:last-child{margin-bottom:0}
+.steps{list-style:none;padding:0;margin:0;display:grid;gap:1rem;counter-reset:helpstep}
+.steps > li{background:#fff;border:2px solid var(--medicare-blue);border-radius:var(--radius);padding:1.15rem 1.25rem 1.25rem;box-shadow:0 8px 24px -16px rgba(10,49,97,.3);counter-increment:helpstep;position:relative;overflow:hidden}
+.steps > li h3{display:flex;align-items:baseline;gap:.55rem;margin:0 0 .45rem}
+.steps > li h3::before{content:counter(helpstep) ".";font-weight:700;color:var(--brand);font-family:"Avenir Next",Nunito,"Trebuchet MS",system-ui,sans-serif;font-size:1.15rem}
+.btn-caption{background:rgba(255,252,245,.92);border:1px solid var(--line);border-radius:16px;padding:.55rem .85rem;margin:.45rem .1rem 0}
+.agent-photo figcaption{background:rgba(255,252,245,.94);border:1px solid var(--line);border-radius:16px;padding:.65rem .9rem;display:inline-block}
+.eyebrow{font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.06em;font-size:.9rem;margin-bottom:.4rem}
+.lead{font-size:1.15rem;max-width:44rem}
+.hero-actions{display:flex;flex-direction:column;gap:.8rem;margin:1.5rem 0 1rem}
+
+/* Sections */
+.section{padding:3.5rem 0}
+.section-alt{background:transparent}
+.cards{list-style:none;padding:0;display:grid;gap:1rem}
+.card,.info{background:#fff;border:2px solid var(--medicare-blue);border-radius:var(--radius);padding:1.25rem 1.35rem;position:relative;overflow:hidden}
+.card::before,.info::before{content:"";position:absolute;left:0;right:0;top:0;height:5px;background:var(--medicare-blue)}
+.card::after,.info::after{content:"";position:absolute;left:0;right:0;bottom:0;height:5px;background:var(--medicare-red)}
+.card h3,.info h3{color:var(--medicare-blue);padding-top:.35rem}
+.card p,.info p{margin:0}
+.grid-2{display:grid;gap:1rem;margin-bottom:1.5rem}
+.periods{display:grid;gap:.8rem}
+.periods div{background:var(--card);padding:.9rem 1.1rem;border-radius:var(--radius);position:relative;overflow:hidden}
+.periods dt{font-weight:700;color:var(--brand-dark)}
+.periods dd{margin:0}
+.steps p{margin:0}
+
+/* FAQ */
+.faq details{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);margin-bottom:.75rem}
+.faq summary{cursor:pointer;padding:1rem 1.25rem;min-height:56px;display:flex;align-items:center;list-style:none}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::before{content:"+";font-weight:700;font-size:1.5rem;color:var(--brand);margin-right:.8rem;width:1ch}
+.faq details[open] summary::before{content:"\2212"}
+.faq summary h3{margin:0;font-size:1.1rem}
+.faq details p{padding:0 1.25rem 1.1rem;margin:0}
+
+/* Contact */
+.contact-line{margin-bottom:.4rem}
+.notice{background:#f5e6d6;border:1px solid #cfa78a;border-radius:var(--radius);padding:.9rem 1.1rem;margin-top:1rem}
+.contact-form{background:var(--alt);border:1px solid var(--line);border-radius:var(--radius);padding:1.5rem}
+.field{margin-bottom:1.1rem}
+.field label{display:block;font-weight:700;margin-bottom:.35rem}
+.req,.opt{font-weight:400;color:var(--muted);font-size:.9rem}
+input[type=text],input[type=tel],input[type=email],select{width:100%;min-height:52px;padding:.7rem .95rem;font:inherit;color:var(--ink);background:var(--card);border:2px solid #6f6650;border-radius:14px}
+input:focus,select:focus{border-color:var(--brand)}
+.check{display:flex;gap:.75rem;align-items:flex-start}
+.check input{width:28px;height:28px;margin:.2rem 0 0;flex:none;accent-color:var(--brand)}
+.check label{font-weight:400}
+.contact-form .btn{width:100%}
+
+/* Footer */
+.site-footer{border-radius:32px 32px 0 0;background:var(--brand-dark);color:#fff;padding:2.5rem 0;font-size:.95rem}
+.site-footer a{color:#fff}
+.site-footer .small{color:#e8efe6}
+.disclaimer{border-top:none;padding-top:.55rem;max-width:52rem}
+
+/* Simple pages */
+.page{padding:2.5rem 0 3rem}
+.page h2{font-size:1.4rem;margin-top:1.6rem}
+
+@media (min-width:40rem){
+  h1{font-size:2.6rem}
+  .hero{padding:4rem 0}
+  .hero-actions{flex-direction:row;flex-wrap:wrap}
+  .cards{grid-template-columns:1fr 1fr}
+  .grid-2{grid-template-columns:1fr 1fr}
+  .periods{grid-template-columns:1fr 1fr}
+  .site-nav ul{justify-content:flex-start}
+}
+@media (min-width:60rem){
+  .cards{grid-template-columns:repeat(4,1fr)}
+  .contact-grid{grid-template-columns:1fr 1.1fr;gap:2.5rem;align-items:start}
+}
+@media print{.site-nav,.skip-link,.contact-form{display:none}.site-footer{background:#fff;color:#000}.site-footer a{color:#000}}
+
+/* Spa refresh */
+.section{padding:4.5rem 0}
+h1{font-size:2.3rem;line-height:1.2}
+.card,.info,.faq details,.periods div{box-shadow:0 1px 0 rgba(47,61,42,.04),0 8px 24px -16px rgba(47,61,42,.25);transition:transform .25s ease,box-shadow .25s ease}
+.card:hover,.info:hover{transform:translateY(-2px);box-shadow:0 12px 28px -16px rgba(47,61,42,.35)}
+.btn{transition:background-color .25s ease,transform .25s ease}
+.btn:hover{transform:translateY(-1px)}
+.btn-primary{background:var(--brand-dark)}
+.btn-primary:hover{background:var(--accent)}
+.section-alt{background-color:transparent}
+.site-header{background:var(--card)}
+.brand-mark rect{fill:var(--brand-dark)}
+.brand strong{font-family:var(--serif);font-weight:500}
+.eyebrow{color:var(--accent)}
+.site-footer{background:var(--brand-dark)}
+@media (prefers-reduced-motion:reduce){.card,.info,.btn,.faq details{transition:none}.card:hover,.info:hover,.btn:hover{transform:none}}
+@media (min-width:40rem){h1{font-size:2.9rem}}
+.site-footer :focus-visible,.skip-link:focus-visible{outline-color:#faf6ec}
+.brand-sep{color:var(--accent);font-weight:400;margin:0 .15em}
+.brand strong{font-size:1.05rem}
+
+/* Responsive + prominent call/booking */
+img,svg{max-width:100%}
+.brand strong{overflow-wrap:anywhere}
+.header-inner .btn-small{font-size:1.25rem;min-height:56px;padding:.6rem 1.3rem;white-space:nowrap}
+.hero .btn,#schedule .btn{min-height:56px;font-size:1.3rem;padding:.9rem 1.8rem}
+.hero-actions .btn-primary{font-size:1.5rem;font-weight:700}
+.hero-actions .btn{width:100%}
+#schedule .btn{width:100%}
+@media (min-width:40rem){.hero-actions .btn{width:auto}#schedule .btn{width:auto}}
+@media (max-width:30rem){.header-inner{flex-direction:column;align-items:stretch}.header-inner .btn-small{width:100%}.site-nav ul{gap:.1rem}}
+@media (min-width:64rem){.hero{padding:5rem 0}.lead{font-size:1.25rem}}
+.hero-actions .btn-primary{white-space:nowrap}@media (max-width:30rem){.hero-actions .btn-primary{font-size:1.3rem;padding-left:1rem;padding-right:1rem}.hero-actions .btn-primary svg{display:none}}
+
+/* v8 phone-first top */
+.big-actions{display:grid;grid-template-columns:1fr;gap:1rem;margin:1.75rem 0 .75rem}
+.big-actions .btn{width:100%;min-height:68px;font-size:1.45rem;font-weight:700;padding:1rem 1.25rem;white-space:normal;line-height:1.25}
+.btn-call{background:var(--brand-dark);color:#fff;border-color:var(--brand-dark)}
+.btn-call:hover{background:#1f2a1c;color:#fff}
+.btn-sched{background:var(--accent);color:#fff;border-color:var(--accent)}
+.btn-sched:hover{background:#74361f;color:#fff}
+.hero-note{font-size:1.05rem;color:var(--ink)}
+.quick-links ul{list-style:none;margin:1.5rem 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:.8rem}
+.quick-links a{display:flex;align-items:center;justify-content:center;text-align:center;min-height:64px;padding:.7rem;font-size:1.15rem;font-weight:700;text-decoration:none;color:var(--brand-dark);background:var(--card);border:2px solid var(--line);border-radius:var(--radius);box-shadow:0 8px 24px -16px rgba(47,61,42,.3)}
+.quick-links a:hover{border-color:var(--brand);background:var(--alt)}
+.header-inner{padding-top:1rem;padding-bottom:1rem}
+.brand strong{font-size:1.2rem}
+@media (max-width:48rem){.desktop-only{display:none}}
+@media (min-width:48rem){.big-actions{grid-template-columns:1fr 1fr}.quick-links ul{grid-template-columns:repeat(4,1fr)}.site-nav ul{padding-bottom:.4rem}.site-nav a{font-weight:500;font-size:.95rem}}
+
+/* v9 mobile first-screen fit */
+.btn-call{white-space:nowrap}
+@media (max-width:37.5rem){
+  .header-inner{padding-top:.5rem;padding-bottom:.5rem}
+  .brand-mark{width:34px;height:34px}
+  .brand strong{font-size:1.05rem}
+  .brand-sub{display:none}
+  .hero{padding:1.25rem 0 1.5rem}
+  h1{font-size:2rem;margin-bottom:.4em}
+  .lead{font-size:1.1rem;line-height:1.5;margin-bottom:0}
+  .big-actions{margin:1rem 0 .6rem;gap:.75rem}
+  .big-actions .btn{min-height:64px;padding:.8rem .75rem}
+  .big-actions .btn-call{font-size:1.35rem}
+  .hero-note{font-size:1rem;line-height:1.4;margin-bottom:0}
+  .quick-links ul{margin-top:1rem}
+}
+.site-footer{font-size:.9rem;line-height:1.6}.site-footer .disclaimer{font-size:.9rem}
+
+/* v14 why section + 5 quick links */
+.cards-3{grid-template-columns:1fr}
+@media (min-width:40rem){.cards-3{grid-template-columns:1fr 1fr 1fr}}
+.quick-links li:last-child:nth-child(odd){grid-column:1/-1}
+@media (min-width:48rem){.quick-links ul{grid-template-columns:repeat(5,1fr)}.quick-links li:last-child:nth-child(odd){grid-column:auto}.quick-links a{font-size:1.05rem;padding:.6rem .4rem}}
+
+/* v18 phone + in-person booking options */
+.sched-option{display:flex;flex-direction:column;min-width:0}
+.big-actions .sched-option .btn,#schedule .sched-option .btn,.hero-actions .sched-option .btn{width:100%}
+.btn-caption{margin:.4rem .25rem 0;font-size:1rem;line-height:1.4;color:var(--muted)}
+@media (min-width:48rem){.big-actions .btn-call{grid-column:1/-1}}
+
+/* v20 questionnaire-first booking pages (form only; scheduling links shown after form submission) */
+.book-wrap{max-width:44rem}
+.book-type{margin:-.25rem 0 1.25rem}
+.book-steps{list-style:none;padding:0;margin:1.5rem 0;display:grid;gap:1.25rem}
+.book-step{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:1.25rem 1.25rem 1.4rem;box-shadow:0 8px 24px -16px rgba(47,61,42,.25)}
+.book-step h2{margin:0 0 .6rem;font-size:1.4rem}
+.step-num{display:block;font-family:"Avenir Next",Nunito,"Trebuchet MS",system-ui,sans-serif;font-size:.95rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--accent)}
+.book-step .notice{margin:0 0 1rem}
+.book-btn{width:100%;min-height:68px;font-size:1.35rem;white-space:normal;line-height:1.25}
+@media (min-width:40rem){.book-btn{width:auto;min-width:22rem}}
+.book-wrap .lead{margin-bottom:.9rem}
+
+.agent-photo{margin:0 auto 1.75rem;text-align:center;max-width:22rem}
+.agent-photo img{display:block;width:280px;height:auto;aspect-ratio:1/1;margin:0 auto .75rem;border-radius:50%;object-fit:contain;object-position:center;border:4px solid var(--card);box-shadow:0 2px 10px rgba(43,42,36,.15)}
+@media (max-width:37.5rem){.agent-photo img{width:240px;height:auto}}
+.agent-photo figcaption{font-family:var(--serif);font-size:1.1rem;color:var(--brand-dark);line-height:1.4}
+.book-step .book-btn{margin:.2rem 0 .9rem}
+@media (max-width:37.5rem){.page:has(.book-wrap){padding-top:1rem}.book-wrap h1{font-size:1.6rem;margin-bottom:.35em}.book-wrap .lead{font-size:1rem;line-height:1.45;margin-bottom:.5rem}.book-wrap .book-type{font-size:.95rem;margin-bottom:.6rem}.book-wrap .book-steps{margin-top:.6rem}.book-wrap .book-step{padding-top:.85rem}.book-wrap .book-step h2{font-size:1.2rem;margin-bottom:.35rem}}
+.follow-strip{padding:.85rem 0;border-top:none;background:rgba(255,252,245,.92)}
+.follow-strip .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem 1rem}
+.follow-strip .follow-label{margin:0;font-weight:700;font-size:.95rem;color:var(--brand-dark)}
+.follow-strip .follow-links{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.35rem .9rem}
+.follow-strip .follow-links a{color:var(--accent);font-weight:600;text-decoration:underline}
+
+/* Leave-site modal + footer partners link */
+.leave-modal[hidden]{display:none!important}
+.leave-modal{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:1rem;background:rgba(20,24,16,.55)}
+.leave-modal__box{background:#faf6ec;border-radius:14px;max-width:26rem;width:100%;padding:1.35rem 1.4rem;box-shadow:0 12px 40px rgba(0,0,0,.22)}
+.leave-modal__box h2{margin:0 0 .6rem;font-size:1.15rem}
+.leave-modal__box p{margin:0 0 1.1rem;line-height:1.45}
+.leave-modal__actions{display:flex;flex-wrap:wrap;gap:.6rem;justify-content:flex-end}
+.leave-modal__actions .btn{cursor:pointer}
+.leave-modal__actions .btn-secondary{background:transparent;border:1px solid #2f3d2a;color:#2f3d2a}
+
+
+/* Partners page */
+.partners-hero{margin:0 0 1.75rem;padding:1.35rem 1.4rem 1.5rem;border-radius:16px;background:linear-gradient(145deg,#eef2e6 0%,#faf6ec 55%,#f3efe3 100%);border:1px solid #c9d0b8;box-shadow:0 6px 22px rgba(47,61,42,.08)}
+.partners-hero .page-eyebrow{display:inline-block;margin:0 0 .55rem;padding:.28rem .65rem;border-radius:999px;background:#2f3d2a;color:#faf6ec;font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.partners-hero h1{margin:0 0 .55rem;font-size:clamp(1.85rem,4.5vw,2.65rem);line-height:1.15}
+.partners-hero .lead{margin:0;font-size:1.12rem;max-width:38rem;color:#3a4335}
+.partners-note{font-size:.98rem;color:#2f3d2a;margin:0 0 1.75rem;padding:1rem 1.15rem;border-radius:12px;border:1px solid #b7c0a3;background:#fff;box-shadow:inset 4px 0 0 #2f3d2a}
+.partners-note strong{display:block;font-size:1.02rem;margin-bottom:.25rem}
+.partners-grid{display:flex;flex-direction:column;gap:1.75rem;margin:0 0 1.75rem}
+.partner-card{background:#fff;border:1px solid rgba(47,61,42,.14);border-radius:14px;padding:1.25rem 1.25rem 1.35rem;margin:0;box-shadow:0 8px 22px rgba(47,61,42,.07)}
+.partner-card h2{margin:.2rem 0 .55rem;font-size:1.5rem}
+.partner-card .eyebrow{text-transform:uppercase;letter-spacing:.05em;font-size:.78rem;font-weight:700;color:#5f6a52;margin:0}
+.partner-card .actions{display:flex;flex-wrap:wrap;gap:.55rem;margin-top:1rem}
+.partner-card__media{display:block;width:100%;max-width:420px;height:220px;max-height:220px;object-fit:cover;object-position:center center;border-radius:12px;margin:0 0 .85rem;background:#ece7dc}
+.partners-list-label{margin:0 0 .85rem;font-size:.8rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#5f6a52}
+@media (max-width:37.5rem){
+  .partners-hero{padding:1.1rem 1.05rem 1.2rem;margin-bottom:1.35rem}
+  .partner-card{padding:1.15rem 1.1rem 1.1rem}
+  .partner-card h2{font-size:1.3rem}
+}
+
+.site-footer .footer-partners{margin:.85rem 0 1.1rem}
+.site-footer .footer-partners a.btn{
+  display:inline-flex!important;
+  align-items:center;
+  justify-content:center;
+  min-height:56px!important;
+  padding:.85rem 1.5rem!important;
+  border-radius:999px!important;
+  border:2px solid var(--medicare-red)!important;
+  background:var(--medicare-red)!important;
+  color:#fff!important;
+  font-weight:700!important;
+  font-size:1.05rem!important;
+  text-decoration:none!important;
+  box-shadow:0 6px 18px rgba(179,25,66,.4);
+}
+.site-footer .footer-partners a.btn:hover,
+.site-footer .footer-partners a.btn:visited:hover{
+  background:#8f1434!important;
+  border-color:#8f1434!important;
+  color:#fff!important;
+}
+.site-footer .footer-partners a.btn:visited{color:#fff!important;background:var(--medicare-red)!important;}
+
+.partners-page-actions{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin:0 0 1.5rem}
+
+.site-footer a.btn,.site-footer a.btn:visited{color:#2f3d2a!important;}
+.site-footer a.btn.btn-secondary{background:var(--card)!important;}
+.site-footer .footer-partners a.btn.btn-secondary,
+.site-footer .footer-partners a.btn.btn-secondary:visited{
+  background:var(--medicare-red)!important;
+  color:#fff!important;
+  border-color:var(--medicare-red)!important;
+}
+
+.partner-meta{margin:.15rem 0 .55rem;font-weight:600;color:#5f6a52;font-size:.95rem}
+
+
+/* Ocean beach background readability + Medicare RWB cards */
+.card,.info,.faq details,.periods div,.quick-links a,.contact-form,.book-step,.notice{background:#fff;border-color:var(--medicare-blue)}
+.faq details{border:2px solid var(--medicare-blue);position:relative;overflow:hidden}
+.periods div{background:#fff;border:2px solid var(--medicare-blue)}
+.quick-links a{border:2px solid var(--medicare-blue);color:var(--medicare-blue);background:#fff}
+.quick-links a:hover{border-color:var(--medicare-red);background:#eef3fb;color:var(--medicare-blue)}
+.btn-caption{background:#fff;border:2px solid var(--medicare-blue);border-radius:16px;padding:.55rem .85rem;margin:.45rem .1rem 0}
+.page{background:transparent}
+.book-wrap .lead,.book-type{background:rgba(255,252,245,.94);border:1px solid var(--line);border-radius:16px;padding:.75rem 1rem}
+
+
+/* Why / about alignment */
+#why .wrap{text-align:center}
+#why .cards{text-align:left;margin-top:1.25rem}
+#why .agent-photo{margin-left:auto;margin-right:auto}
+#why .agent-photo figcaption{background:#fff;border:2px solid var(--medicare-blue);border-radius:999px;padding:.75rem 1.25rem;display:inline-block;box-shadow:0 8px 24px -16px rgba(10,49,97,.3);max-width:28rem}
+
+.section .wrap > .section-title-card{margin-left:auto;margin-right:auto}
+/* v55: standalone section pages use h1 inside title card */
+.section-title-card h1{margin:0;padding-left:0;color:var(--medicare-blue);text-align:center;font-size:1.9rem}
+.site-nav a[aria-current="page"]{background:var(--alt);text-decoration:underline}
+/* v57 even schedule options + tighter Why */
+@media (min-width:40rem){.big-actions{display:grid;grid-template-columns:1fr 1fr;gap:1rem;align-items:stretch}.big-actions>.btn-call{grid-column:1/-1;justify-self:center;width:auto}.big-actions .sched-option{height:100%}.big-actions .sched-option .btn-caption{min-height:4.5em}}
+.sched-option .btn-sched{width:100%;min-height:5.25rem;display:flex;align-items:center;justify-content:center;text-align:center;box-sizing:border-box}
+.sched-option .btn-caption{margin:.5rem 0 0;line-height:1.45;text-align:center}
+.hero{padding-bottom:1.25rem}
+@media (min-width:40rem){.hero{padding-bottom:1.5rem}}
+#why.section{padding-top:1.25rem}
+#why .cards,#why .cards-3{gap:.6rem;margin-top:.75rem}
+#why .section-title-card{margin-bottom:.75rem}
+
+
+/* v58: blue top / red bottom on all cards */
+.intro-card::before,.steps > li::before,.faq details::before,.periods div::before{
+  content:"";position:absolute;left:0;right:0;top:0;height:5px;background:var(--medicare-blue);z-index:1
+}
+.intro-card::after,.steps > li::after,.faq details::after,.periods div::after{
+  content:"";position:absolute;left:0;right:0;bottom:0;height:5px;background:var(--medicare-red);z-index:1
+}
+.faq details{padding-bottom:2px}
+.periods div{padding-top:calc(.9rem + 2px);padding-bottom:calc(.9rem + 2px)}
+
+.partner-card__media-link{display:block;text-decoration:none;color:inherit}
+.partner-card__media-link .partner-card__media{margin-bottom:.85rem}
+
+/* Intake-only CTA: external CSS required by style-src self CSP. */
+a.btn.new-client-intake {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  width:100%;
+  max-width:34rem;
+  min-height:88px;
+  margin:1.5rem auto;
+  padding:1.25rem 1rem;
+  font-size:1.35rem;
+  line-height:1.35;
+  white-space:normal;
+  box-sizing:border-box;
+  text-align:center;
+  grid-column:1 / -1;
+  justify-self:center;
+  align-self:center;
+}
+.hero-actions.big-actions > a.btn.new-client-intake {
+  grid-column:1 / -1;
+  justify-self:center;
+  width:100%;
+}
+
+
+/* v65 homepage hero CTA pair: stack, equal width. Homepage-only via .hero-cta-pair.
+   External CSS required by style-src 'self'. Does not change other .big-actions pages. */
+.hero-actions.big-actions.hero-cta-pair{
+  display:flex;
+  flex-direction:column;
+  align-items:stretch;
+  gap:1rem;
+  width:100%;
+  max-width:34rem;
+  margin-left:auto;
+  margin-right:auto;
+  box-sizing:border-box;
+}
+@media (min-width:40rem){
+  .hero-actions.big-actions.hero-cta-pair{
+    display:flex;
+    flex-direction:column;
+    grid-template-columns:none;
+  }
+}
+@media (min-width:48rem){
+  .hero-actions.big-actions.hero-cta-pair{
+    display:flex;
+    flex-direction:column;
+    grid-template-columns:none;
+  }
+}
+.hero-actions.big-actions.hero-cta-pair > a.btn.new-client-intake{
+  width:100%;
+  max-width:none;
+  margin:0;
+  grid-column:auto;
+  justify-self:stretch;
+  align-self:stretch;
+  white-space:normal;
+  box-sizing:border-box;
+}
+
+/* v65 Why work with me mangrove portrait: larger 3:4 rounded rectangle, not a tight 1:1 circle. */
+#why .agent-photo{max-width:26rem}
+#why .agent-photo img{
+  width:360px;
+  max-width:100%;
+  height:auto;
+  aspect-ratio:3/4;
+  border-radius:24px;
+  object-fit:cover;
+  object-position:center;
+  border:4px solid var(--card);
+  box-shadow:0 2px 10px rgba(43,42,36,.15);
+}
+@media (max-width:37.5rem){
+  #why .agent-photo img{width:300px;height:auto;aspect-ratio:3/4;border-radius:20px}
+}
+
+/* v65 thank-you identity photo: external CSS because style-src 'self' rejects inline styles.
+   Same mild mangrove crop, small circle via object-fit cover, not a separate face crop. */
+.identity{display:flex;align-items:center;gap:16px;margin-bottom:24px}
+.identity img{width:76px;height:76px;object-fit:cover;object-position:center 45%;border-radius:50%;border:2px solid var(--line)}
+.identity p{margin:0}
+@media (max-width:480px){
+  .identity img{width:64px;height:64px}
+}
