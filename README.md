@@ -11,7 +11,7 @@ Static HTML, CSS, and JavaScript hosted on Cloudflare. Scope of Appointment and 
 - Scope of Appointment and client intake flows
 - Medicare plan information, including Original Medicare, Medicare Advantage, Medicare Supplement, Part D, enrollment periods, and an FAQ
 - CMS-required disclaimers on each page
-- Local partners page
+- A footer link to local partners at reikibyseanhenne.com, which opens through a leave-site notice
 - Privacy policy
 
 The privacy policy states that this website does not offer online appointment booking. After the intake questionnaire, appointments are scheduled by phone.
